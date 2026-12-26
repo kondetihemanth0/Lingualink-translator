@@ -13,7 +13,7 @@ export interface TranslationRow {
   target_language: string;
   input_mode: string;
   created_at: string;
-  user_id: string;
+  user_id: string | null;
 }
 
 export async function saveTranslation(entry: {

@@ -1,12 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { Session } from '@supabase/supabase-js';
 import { Header } from './components/Header';
 import { Translator } from './components/Translator';
 import { History } from './components/History';
 import { Help } from './components/Help';
 import { About } from './components/About';
-import { AuthScreen } from './components/AuthScreen';
-import { fetchHistory, supabase } from './lib/supabase';
+import { fetchHistory } from './lib/supabase';
 import type { TranslationRow } from './lib/supabase';
 import type { Page } from './components/Header';
 
@@ -28,40 +26,9 @@ function Footer() {
 
 export default function App() {
   const [page, setPage] = useState<Page>(currentPage);
-  const [session, setSession] = useState<Session | null>(null);
-  const [authLoading, setAuthLoading] = useState(true);
   const [items, setItems] = useState<TranslationRow[]>([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
-
-  useEffect(() => {
-    let active = true;
-
-    supabase.auth
-      .getSession()
-      .then(({ data }) => {
-        if (active) {
-          setSession(data.session);
-          setAuthLoading(false);
-        }
-      })
-      .catch(() => {
-        if (active) {
-          setAuthLoading(false);
-          setToast('We could not check your account. Please try again.');
-        }
-      });
-
-    const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      setSession(nextSession);
-      if (!nextSession) setItems([]);
-    });
-
-    return () => {
-      active = false;
-      data.subscription.unsubscribe();
-    };
-  }, []);
 
   useEffect(() => {
     const onHashChange = () => setPage(currentPage());
@@ -70,7 +37,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (page !== 'history' || !session) return;
+    if (page !== 'history') return;
     let cancelled = false;
     setLoadingHistory(true);
     fetchHistory()
@@ -78,7 +45,7 @@ export default function App() {
         if (!cancelled) setItems(rows);
       })
       .catch(() => {
-        if (!cancelled) setToast('Could not load your history. Please try again.');
+        if (!cancelled) setToast('Could not load history. Please try again.');
       })
       .finally(() => {
         if (!cancelled) setLoadingHistory(false);
@@ -86,7 +53,7 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [page, session?.user.id]);
+  }, [page]);
 
   useEffect(() => {
     if (!toast) return;
@@ -99,38 +66,9 @@ export default function App() {
     setPage(next);
   }, []);
 
-  const handleSignOut = useCallback(async () => {
-    const { error } = await supabase.auth.signOut();
-    if (error) setToast('We could not sign you out. Please try again.');
-  }, []);
-
-  if (authLoading) {
-    return (
-      <div className="app-shell">
-        <main className="auth-loading" aria-live="polite">
-          Loading WorldLingo…
-        </main>
-      </div>
-    );
-  }
-
-  if (!session) {
-    return (
-      <div className="app-shell">
-        <AuthScreen />
-        <Footer />
-      </div>
-    );
-  }
-
   return (
     <div className="app-shell">
-      <Header
-        page={page}
-        userEmail={session.user.email ?? 'Signed-in account'}
-        onNavigate={navigate}
-        onSignOut={() => void handleSignOut()}
-      />
+      <Header page={page} onNavigate={navigate} />
 
       {page === 'translate' && (
         <main>
@@ -140,7 +78,7 @@ export default function App() {
             </h1>
             <p>
               Type it or say it — WorldLingo translates it instantly, reads it aloud, and keeps it
-              safe in your private history.
+              safe in your history.
             </p>
           </section>
           <Translator onTranslated={(row) => setItems((prev) => [row, ...prev])} />
@@ -151,7 +89,7 @@ export default function App() {
         <main>
           {loadingHistory ? (
             <p className="page-sub" style={{ marginTop: 32 }}>
-              Loading your private history…
+              Loading your history…
             </p>
           ) : (
             <History

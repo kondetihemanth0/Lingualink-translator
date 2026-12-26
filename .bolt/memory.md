@@ -17,25 +17,24 @@
 ## Visual design & UX direction
 
 - Good/clean interface emphasized; friendly green success banners after translations.
-- Logo: native 3D-style translator/language icon (replaced remote image), with depth, highlights, shadows, and hover movement.
-- Pages: Translate, History, Help (guide, FAQs, contact card), How It Works (plain-language explanation of voice pipeline, translation engine, database), plus a required sign-in/sign-up screen.
+- Logo: native 3D-style translator/language icon with depth, highlights, shadows, and hover movement.
+- Pages: Translate, History, Help (guide, FAQs, contact card), How It Works (plain-language explanation of voice pipeline, translation engine, database).
 - Voice input shows live transcription; graceful fallback notice in browsers without Web Speech API (Chrome/Edge supported).
-- History entries deletable; persisted across reloads and scoped to the signed-in account.
+- History entries deletable; persisted across reloads.
 - Browser title and all visible branding updated to WorldLingo.
 
 ## Decisions, constraints & rationale
 
 - Supabase backend stores all translations; history is durable.
-- **Per-user history privacy (explicit user request):** each user must create an account or sign in before translating; users only see/delete their own translations. Sign-in/sign-up/sign-out implemented app-side.
-- Database rules (Supabase policies) are owner-scoped: only authenticated account owners can read, create, or delete their own translation rows; previously the table was publicly readable/writable to anonymous and authenticated users.
-- History loading, saving, and deletion are all tied to the authenticated session.
+- **No auth (reverted per explicit user request):** the previously added sign-in/sign-up requirement and per-user history isolation were removed. The app opens directly to the translator; no account screen or account controls remain.
+- Database access is public/shared again: all users see and can delete the same translation history (the owner-scoped policies were rolled back).
+- User asked to keep everything else unchanged: WorldLingo branding, 3D logo, footer greeting, translator, and pages were preserved through the revert.
 - Voice input relies on browser's built-in speech recognition (Web Speech API); typing remains a universal fallback.
 - Translation handled via external translation API behind a translation service module; language catalog of 90+ languages kept as app data.
-- Type check and production build pass after the auth/privacy changes; suggested testing with two accounts to confirm isolation.
+- Type check and production build pass after the revert.
 
 ## Open questions & assumptions
 
-- Auth uses email sign-in/sign-up; credentials must be handled via secure storage only — never recorded here.
-- No password recovery/verification flow mentioned yet.
+- History is currently shared across all users; whether the user may later want privacy again is unknown — don't re-add auth without being asked.
 - Which translation API provider is used and its quota/pricing is not yet pinned down.
 - Target audience languages and localization of UI (beyond thank-you note) not yet specified.
