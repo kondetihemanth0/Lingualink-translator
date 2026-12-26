@@ -13,6 +13,7 @@ export interface TranslationRow {
   target_language: string;
   input_mode: string;
   created_at: string;
+  user_id: string;
 }
 
 export async function saveTranslation(entry: {
@@ -32,9 +33,9 @@ export async function saveTranslation(entry: {
       input_mode: entry.inputMode,
     })
     .select()
-    .single();
+    .maybeSingle();
 
-  if (error) throw error;
+  if (error || !data) throw error ?? new Error('Translation was not saved');
   return data;
 }
 
