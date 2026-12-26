@@ -68,7 +68,7 @@ const STACK = [
 export function About() {
   return (
     <section className="page" aria-label="How this app is built">
-      <h2 className="page-title">How LinguaLink is built</h2>
+      <h2 className="page-title">How WorldLingo is built</h2>
       <p className="page-sub">
         A transparent look at what happens between the moment you speak and the moment you read the
         translation.

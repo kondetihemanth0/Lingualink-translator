@@ -83,7 +83,7 @@ export function Help() {
   return (
     <section className="page" aria-label="Help">
       <h2 className="page-title">Help &amp; Support</h2>
-      <p className="page-sub">Everything you need to get the most out of LinguaLink.</p>
+      <p className="page-sub">Everything you need to get the most out of WorldLingo.</p>
 
       <div className="info-grid">
         {FEATURES.map((f) => (
@@ -120,7 +120,7 @@ export function Help() {
         <div>
           <h3>Still need a hand?</h3>
           <p>
-            Our support team replies within one business day. Thank you for choosing LinguaLink —
+            Our support team replies within one business day. Thank you for choosing WorldLingo —
             we&rsquo;re always happy to help.
           </p>
         </div>

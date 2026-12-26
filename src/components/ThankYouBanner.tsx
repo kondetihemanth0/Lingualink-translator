@@ -11,7 +11,7 @@ export function ThankYouBanner({ onClose }: { onClose: () => void }) {
     <div className="greeting-banner" role="status">
       <CheckCircle2 size={20} aria-hidden="true" />
       <span>
-        Thank you for using LinguaLink! Your translation is ready and saved to your history.
+        Thank you for using WorldLingo! Your translation is ready and saved to your history.
         We&rsquo;re glad to help you connect with the world.
       </span>
       <button className="close" onClick={onClose} aria-label="Dismiss thank-you message">

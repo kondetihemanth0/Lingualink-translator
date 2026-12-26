@@ -94,14 +94,64 @@ button {
 }
 
 .brand-mark {
+  position: relative;
+  isolation: isolate;
+  perspective: 500px;
+  transform-style: preserve-3d;
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--primary) 0%, #14967f 100%);
+  background: linear-gradient(145deg, #21a891 0%, var(--primary) 58%, var(--primary-strong) 100%);
   color: #fff;
   display: grid;
   place-items: center;
-  box-shadow: var(--shadow);
+  transform: translateY(-1px) rotateX(5deg) rotateY(-8deg);
+  box-shadow:
+    inset 2px 2px 5px rgba(255, 255, 255, 0.32),
+    inset -3px -4px 6px rgba(4, 58, 50, 0.28),
+    0 4px 0 #075043,
+    0 9px 16px rgba(6, 77, 66, 0.24);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.brand-mark::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 6px;
+  right: 6px;
+  bottom: -5px;
+  height: 8px;
+  border-radius: 0 0 8px 8px;
+  background: #064b40;
+  transform: translateZ(-3px);
+}
+
+.brand-mark::after {
+  content: '';
+  position: absolute;
+  inset: 3px 4px auto;
+  height: 11px;
+  border-radius: 9px 9px 5px 5px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), transparent);
+  pointer-events: none;
+  transform: translateZ(5px);
+}
+
+.brand-mark svg {
+  position: relative;
+  z-index: 1;
+  transform: translateZ(10px) rotate(-4deg);
+  filter: drop-shadow(1px 2px 1px rgba(3, 50, 43, 0.38));
+}
+
+.brand:hover .brand-mark {
+  transform: translateY(-3px) rotateX(8deg) rotateY(-12deg) scale(1.03);
+  box-shadow:
+    inset 2px 2px 5px rgba(255, 255, 255, 0.36),
+    inset -3px -4px 6px rgba(4, 58, 50, 0.28),
+    0 5px 0 #075043,
+    0 13px 22px rgba(6, 77, 66, 0.3);
 }
 
 .brand-name {
@@ -109,6 +159,7 @@ button {
   font-weight: 700;
   font-size: 1.15rem;
   letter-spacing: -0.01em;
+  text-shadow: 0 1px 0 #fff, 0 2px 4px rgba(13, 27, 42, 0.1);
 }
 
 .brand-tag {

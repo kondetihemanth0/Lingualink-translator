@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Languages } from 'lucide-react';
 
 export type Page = 'translate' | 'history' | 'help' | 'about';
 
@@ -16,33 +16,14 @@ export function Header({
   page: Page;
   onNavigate: (page: Page) => void;
 }) {
-  const [logoFailed, setLogoFailed] = useState(false);
-
   return (
     <header className="topbar">
       <div className="brand">
-        <div className="brand-mark">
-          {logoFailed ? (
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="m5 8 6 6" />
-              <path d="m4 14 6-6 2-3" />
-              <path d="M2 5h12" />
-              <path d="M7 2h1" />
-              <path d="m22 22-5-10-5 10" />
-              <path d="M14 18h6" />
-            </svg>
-          ) : (
-            <img
-              src="https://www.gstatic.com/images/branding/product/1x/translate_2020q4_24dp.png"
-              alt=""
-              width="24"
-              height="24"
-              onError={() => setLogoFailed(true)}
-            />
-          )}
+        <div className="brand-mark" aria-label="WorldLingo translator">
+          <Languages size={27} strokeWidth={2.2} aria-hidden="true" />
         </div>
         <div>
-          <div className="brand-name">LinguaLink</div>
+          <div className="brand-name">WorldLingo</div>
           <div className="brand-tag">Text &amp; voice translation for the whole world</div>
         </div>
       </div>

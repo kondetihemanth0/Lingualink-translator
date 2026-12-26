@@ -67,7 +67,7 @@ export default function App() {
               Translate <em>text &amp; voice</em> into 100+ languages
             </h1>
             <p>
-              Type it or say it — LinguaLink translates it instantly, reads it aloud, and keeps it
+              Type it or say it — WorldLingo translates it instantly, reads it aloud, and keeps it
               safe in your history.
             </p>
           </section>
@@ -104,8 +104,7 @@ export default function App() {
 
       <footer className="footer">
         <p>
-          <strong>LinguaLink</strong> — Thank you for translating with us. Habari, mundo, 世界:
-          every language deserves a voice.
+          <strong>WorldLingo</strong> — Thank you for translating with us. Every language deserves a voice.
         </p>
       </footer>
 
